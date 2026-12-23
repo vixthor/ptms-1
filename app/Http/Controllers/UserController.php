@@ -62,6 +62,7 @@ class UserController extends Controller
 
         try {
             $teacher->notify(new TeacherAccountCreated($plainPassword));
+            $teacher->forceFill(['credentials_sent_at' => now()])->save();
         } catch (\Throwable $e) {
             Log::error('Failed to send teacher login credentials email.', [
                 'user_id' => $teacher->id,

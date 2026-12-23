@@ -21,6 +21,8 @@ npm run build
 
 php artisan migrate --force
 php artisan optimize
+# Test logins: no-op unless .env has SEED_TEST_ACCOUNTS=true and TEST_ACCOUNT_PASSWORD.
+php artisan db:seed --class=TestAccountsSeeder --force
 php artisan queue:restart
 
 if systemctl list-unit-files php-fpm.service >/dev/null 2>&1; then

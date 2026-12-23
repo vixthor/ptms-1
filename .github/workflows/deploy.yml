@@ -75,6 +75,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: ${{ vars.AWS_DEFAULT_REGION || 'us-east-1' }}
           AWS_BUCKET: ${{ vars.AWS_BUCKET }}
+          SEED_TEST_ACCOUNTS: ${{ vars.SEED_TEST_ACCOUNTS || 'false' }}
+          TEST_ACCOUNT_PASSWORD: ${{ secrets.TEST_ACCOUNT_PASSWORD }}
         run: |
           for required in APP_KEY APP_URL DB_PASSWORD; do
             if [ -z "${!required}" ]; then
@@ -147,6 +149,9 @@ jobs:
             put AWS_DEFAULT_REGION
             put AWS_BUCKET
             echo "AWS_USE_PATH_STYLE_ENDPOINT=false"
+            echo
+            put SEED_TEST_ACCOUNTS
+            put TEST_ACCOUNT_PASSWORD
           } > .env.production
 
       - name: Configure SSH
@@ -199,6 +204,8 @@ jobs:
           [ -L public/storage ] || php artisan storage:link
           php artisan migrate --force
           php artisan optimize
+          # Test logins: no-op unless SEED_TEST_ACCOUNTS=true and TEST_ACCOUNT_PASSWORD are set.
+          php artisan db:seed --class=TestAccountsSeeder --force
           php artisan queue:restart
           if systemctl list-unit-files php-fpm.service >/dev/null 2>&1; then
             sudo systemctl reload php-fpm

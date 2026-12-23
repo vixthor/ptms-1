@@ -15,21 +15,25 @@ use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Permission;
 
 /**
- * Local login/test accounts: a class teacher and a student whose parents'
+ * Login/test accounts: a class teacher and a student whose parents'
  * details are on file (parents use the student's login). Safe to re-run.
  *
- * php artisan db:seed --class=TestAccountsSeeder
+ * Outside production it always runs; the password is TEST_ACCOUNT_PASSWORD
+ * or "password". In production it runs only when SEED_TEST_ACCOUNTS=true
+ * and TEST_ACCOUNT_PASSWORD is set.
+ *
+ * php artisan db:seed --class=TestAccountsSeeder --force
  */
 class TestAccountsSeeder extends Seeder
 {
-    public const PASSWORD = 'password';
+    public const DEFAULT_PASSWORD = 'password';
 
     public const TEACHER_EMAIL = 'classteacher@ptms.test';
 
     public const STUDENT_EMAIL = 'student@ptms.test';
 
     /** @var list<string> */
-    private const TEACHER_PERMISSIONS = [
+    public const TEACHER_PERMISSIONS = [
         'create exams', 'view exams', 'create exams rule', 'view exams rule', 'edit exams rule',
         'delete exams rule', 'take attendances', 'view attendances', 'create assignments',
         'view assignments', 'save marks', 'view users', 'view routines', 'view syllabi',
@@ -37,15 +41,17 @@ class TestAccountsSeeder extends Seeder
     ];
 
     /** @var list<string> */
-    private const STUDENT_PERMISSIONS = [
+    public const STUDENT_PERMISSIONS = [
         'view attendances', 'view assignments', 'submit assignments', 'view exams', 'view marks',
         'view users', 'view routines', 'view syllabi', 'view events', 'view notices',
     ];
 
     public function run(): void
     {
-        if (app()->isProduction()) {
-            $this->command?->warn('TestAccountsSeeder skipped in production.');
+        $password = $this->password();
+
+        if ($password === null) {
+            $this->command?->warn('TestAccountsSeeder skipped: set SEED_TEST_ACCOUNTS=true and TEST_ACCOUNT_PASSWORD to seed test logins in production.');
 
             return;
         }
@@ -68,14 +74,14 @@ class TestAccountsSeeder extends Seeder
             'city' => 'Lagos',
             'zip' => '100001',
             'role' => 'teacher',
-            'password' => Hash::make(self::PASSWORD),
+            'password' => Hash::make($password),
         ]);
         $teacher->syncPermissions($this->permissions(self::TEACHER_PERMISSIONS));
 
-        AssignedTeacher::updateOrCreate(
+        $classTeacherAssigned = AssignedTeacher::firstOrCreate(
             ['session_id' => $session->id, 'class_id' => $schoolClass->id],
             ['teacher_id' => $teacher->id],
-        );
+        )->teacher_id === $teacher->id;
 
         $student = User::updateOrCreate(['email' => self::STUDENT_EMAIL], [
             'first_name' => 'Daniel',
@@ -90,7 +96,7 @@ class TestAccountsSeeder extends Seeder
             'religion' => 'Christianity',
             'blood_type' => 'O+',
             'role' => 'student',
-            'password' => Hash::make(self::PASSWORD),
+            'password' => Hash::make($password),
         ]);
         $student->syncPermissions($this->permissions(self::STUDENT_PERMISSIONS));
 
@@ -113,7 +119,26 @@ class TestAccountsSeeder extends Seeder
             ],
         );
 
-        $this->command?->info("Seeded {$teacher->email} (class teacher of {$schoolClass->class_name}) and {$student->email}; password: ".self::PASSWORD);
+        $this->command?->info("Seeded {$teacher->email} and {$student->email} in {$schoolClass->class_name}.");
+
+        if (! $classTeacherAssigned) {
+            $this->command?->warn("{$schoolClass->class_name} already has a class teacher; {$teacher->email} was not made its class teacher.");
+        }
+    }
+
+    /**
+     * The password to seed with, or null when seeding must be skipped.
+     */
+    private function password(): ?string
+    {
+        $configured = config('app.test_accounts.password');
+        $configured = is_string($configured) && $configured !== '' ? $configured : null;
+
+        if (! app()->isProduction()) {
+            return $configured ?? self::DEFAULT_PASSWORD;
+        }
+
+        return config('app.test_accounts.enabled') ? $configured : null;
     }
 
     /**

@@ -97,6 +97,22 @@ return [
 
     'cipher' => 'AES-256-CBC',
 
+    /*
+    |--------------------------------------------------------------------------
+    | Test Login Accounts
+    |--------------------------------------------------------------------------
+    |
+    | TestAccountsSeeder creates a class teacher and a student login. Outside
+    | production it always runs (password defaults to "password"). In
+    | production it only runs when enabled AND a password is set.
+    |
+    */
+
+    'test_accounts' => [
+        'enabled' => (bool) env('SEED_TEST_ACCOUNTS', false),
+        'password' => env('TEST_ACCOUNT_PASSWORD'),
+    ],
+
     'key' => env('APP_KEY'),
 
     'previous_keys' => [
