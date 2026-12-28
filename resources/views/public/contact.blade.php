@@ -3,6 +3,10 @@
 @section('title', 'Contact · ' . $siteSettings['site_name'])
 @section('meta_description', 'Get in touch with ' . $siteSettings['site_name'])
 
+@php
+    $mapAddress = 'No 10, 41st Street, DDPA Estate, Ugborikoko, Effurun, Delta State, Nigeria';
+@endphp
+
 @section('content')
 
 <x-public.page-hero
@@ -63,8 +67,13 @@
         </div>
 
         <div class="contact-map">
-            <i class="bi bi-map"></i>
-            <p>Map coming soon</p>
+            <iframe
+                title="Map showing {{ $siteSettings['site_name'] }}"
+                src="https://www.google.com/maps?q={{ urlencode($mapAddress) }}&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query={{ urlencode($mapAddress) }}" target="_blank" rel="noopener" class="contact-map-link"><i class="bi bi-geo-alt-fill"></i> Open in Google Maps</a>
         </div>
     </div>
 </section>

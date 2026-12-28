@@ -44,7 +44,38 @@
             <span class="home-rule"></span>
             <p>Transparent, per-term pricing by program.</p>
         </div>
-        @if ($fees->count() > 0)
+        @if ($feeBreakdown)
+        <div class="fee-table-wrap">
+            <table class="fee-table fee-breakdown">
+                <thead>
+                    <tr>
+                        <th scope="col">Fee item</th>
+                        @foreach ($feeBreakdown['classes'] as $class)
+                        <th scope="col">{{ $class }}</th>
+                        @endforeach
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($feeBreakdown['rows'] as $row)
+                    <tr>
+                        <th scope="row">{{ $row['item'] }}</th>
+                        @foreach ($feeBreakdown['classes'] as $class)
+                        <td class="amount">{{ isset($row['amounts'][$class]) ? '₦'.number_format($row['amounts'][$class]) : '—' }}</td>
+                        @endforeach
+                    </tr>
+                    @endforeach
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row">Total</th>
+                        @foreach ($feeBreakdown['classes'] as $class)
+                        <td class="amount">₦{{ number_format($feeBreakdown['totals'][$class]) }}</td>
+                        @endforeach
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        @elseif ($fees->count() > 0)
         <div class="fee-table-wrap">
             <table class="fee-table">
                 <thead>

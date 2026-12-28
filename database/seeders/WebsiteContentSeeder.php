@@ -124,7 +124,7 @@ class WebsiteContentSeeder extends Seeder
             'phone' => '+44 7000 000000',
             'whatsapp' => '+44 7000 000000',
             'email' => 'info@ptms.uk',
-            'address' => '1 School Lane, London',
+            'address' => 'No 10, 41st Street, DDPA Estate, Ugborikoko, Effurun, Delta State',
             'facebook_url' => 'https://facebook.com',
             'twitter_url' => 'https://twitter.com',
             'instagram_url' => 'https://instagram.com',
