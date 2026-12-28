@@ -338,7 +338,7 @@ input:focus-visible {
   /* Show full nav labels inside the drawer regardless of the desktop
      icon-only breakpoint classes on the label <span>s. */
   .app-sidebar .d-sm-none.d-md-none,
-  .app-sidebar span.ms-auto.d-inline.d-sm-none.d-md-none.d-xl-inline {
+  .app-sidebar span.ms-auto.d-inline.d-sm-none.d-md-none.d-lg-inline {
     display: inline !important;
   }
 

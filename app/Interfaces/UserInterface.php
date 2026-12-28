@@ -2,7 +2,8 @@
 
 namespace App\Interfaces;
 
-interface UserInterface {
+interface UserInterface
+{
     public function createTeacher($request);
 
     public function updateTeacher($request);
@@ -11,7 +12,7 @@ interface UserInterface {
 
     public function updateStudent($request);
 
-    public function getAllStudents($current_session, $class_id, $section_id);
+    public function getAllStudents($current_session, $class_id, $section_id, $per_page = null);
 
     public function getAllStudentsBySession($session_id);
 
@@ -21,7 +22,7 @@ interface UserInterface {
 
     public function findTeacher($id);
 
-    public function getAllTeachers();
+    public function getAllTeachers($per_page = null);
 
     public function changePassword($new_password);
 }
