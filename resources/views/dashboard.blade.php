@@ -38,7 +38,7 @@
                                         </div>
                                     </div>
                                     <div class="dash-meta text-md-end">
-                                        {{ $term['start']->format('j M') }} &ndash; {{ $term['end']->format('j M Y') }}
+                                        {{ $term['start']->format('j M') }} to {{ $term['end']->format('j M Y') }}
                                         @if($term['status'] === 'in_progress')
                                             <br><strong style="color:var(--ink-700);">{{ $term['days_left'] }} {{ Str::plural('day', $term['days_left']) }} left</strong>
                                         @endif
@@ -109,7 +109,7 @@
                                         <span class="dash-icon" style="background:var(--success-100);color:var(--success-500);"><i class="bi bi-check2-circle"></i></span>
                                         <div>
                                             <div class="dash-label">Present today</div>
-                                            <div class="dash-value">{{ $attendance['present_rate'] === null ? '—' : $attendance['present_rate'].'%' }}</div>
+                                            <div class="dash-value">{{ $attendance['present_rate'] === null ? 'N/A' : $attendance['present_rate'].'%' }}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -351,7 +351,7 @@
                                 <div class="card h-100">
                                     <div class="card-body">
                                         <div class="dash-label">My class</div>
-                                        <div class="dash-value">{{ $student['class_name'] ?? '—' }}</div>
+                                        <div class="dash-value">{{ $student['class_name'] ?? 'N/A' }}</div>
                                         @if($student['class_teacher'])
                                             <div class="dash-meta mt-1">
                                                 Class teacher: {{ $student['class_teacher']->first_name }} {{ $student['class_teacher']->last_name }}
@@ -368,7 +368,7 @@
                                     <div class="card h-100">
                                         <div class="card-body">
                                             <div class="dash-label">Attendance{{ $term && $term['status'] === 'in_progress' ? ' this term' : '' }}</div>
-                                            <div class="dash-value">{{ $student['attendance_rate'] === null ? '—' : $student['attendance_rate'].'%' }}</div>
+                                            <div class="dash-value">{{ $student['attendance_rate'] === null ? 'N/A' : $student['attendance_rate'].'%' }}</div>
                                             <div class="dash-meta mt-1">Present {{ $student['attendance_present'] }} of {{ $student['attendance_marked'] }} {{ Str::plural('day', $student['attendance_marked']) }}</div>
                                         </div>
                                     </div>
@@ -393,7 +393,7 @@
                                             <div class="dash-value">{{ $student['latest_result']['average'] }}%</div>
                                             <div class="dash-meta mt-1">{{ $student['latest_result']['term_name'] }} average &middot; {{ $student['latest_result']['subjects'] }} {{ Str::plural('subject', $student['latest_result']['subjects']) }}</div>
                                         @else
-                                            <div class="dash-value">—</div>
+                                            <div class="dash-value">N/A</div>
                                             <div class="dash-meta mt-1">No results yet</div>
                                         @endif
                                     </div>

@@ -298,7 +298,7 @@
                                                         @foreach ($school_classes as $school_class)
                                                             @php $classTeacher = optional($class_teachers->get($school_class->id))->teacher; @endphp
                                                             <option value="{{ $school_class->id }}">
-                                                                {{ $school_class->class_name }}{{ $classTeacher ? ' — currently '.$classTeacher->first_name.' '.$classTeacher->last_name : '' }}
+                                                                {{ $school_class->class_name }}{{ $classTeacher ? ' (currently '.$classTeacher->first_name.' '.$classTeacher->last_name.')' : '' }}
                                                             </option>
                                                         @endforeach
                                                     </select>

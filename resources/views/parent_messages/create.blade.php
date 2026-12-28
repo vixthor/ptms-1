@@ -61,11 +61,11 @@
                                             <span class="form-label d-block">Send by</span>
                                             <div class="form-check">
                                                 <input class="form-check-input" type="radio" name="channel" id="channelWhatsapp" value="{{ \App\Models\ParentMessage::CHANNEL_WHATSAPP }}" @checked(old('channel', $smsConfigured ? 'sms' : 'whatsapp') === 'whatsapp')>
-                                                <label class="form-check-label" for="channelWhatsapp">WhatsApp <span class="text-secondary">&mdash; free; you open each family's chat and press send</span></label>
+                                                <label class="form-check-label" for="channelWhatsapp">WhatsApp <span class="text-secondary">(free; you open each family's chat and press send)</span></label>
                                             </div>
                                             <div class="form-check">
                                                 <input class="form-check-input" type="radio" name="channel" id="channelSms" value="{{ \App\Models\ParentMessage::CHANNEL_SMS }}" @checked(old('channel', $smsConfigured ? 'sms' : 'whatsapp') === 'sms') @disabled(! $smsConfigured)>
-                                                <label class="form-check-label" for="channelSms">SMS <span class="text-secondary">&mdash; {{ $smsConfigured ? 'sent to every number at once (uses SMS credit)' : 'not set up yet: add Termii keys to .env to enable' }}</span></label>
+                                                <label class="form-check-label" for="channelSms">SMS <span class="text-secondary">({{ $smsConfigured ? 'sent to every number at once, uses SMS credit' : 'not set up yet: add Termii keys to .env to enable' }})</span></label>
                                             </div>
                                         </div>
                                     </div>

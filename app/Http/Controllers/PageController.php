@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Validator;
 class PageController extends Controller
 {
     /**
-     * These are the only pages editable through this screen — each one is a
+     * These are the only pages editable through this screen, each one is a
      * fixed slug on the public site, not a freely-creatable page.
      */
     public const MANAGED_SLUGS = ['home', 'about', 'contact'];
