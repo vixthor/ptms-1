@@ -43,7 +43,8 @@ class PublicSiteController extends Controller
     {
         return view('public.admissions', [
             'steps' => AdmissionStep::orderBy('sort_order')->get(),
-            'fees' => FeeItem::orderBy('sort_order')->get(),
+            'fees' => $fees = FeeItem::orderBy('sort_order')->get(),
+            'feeBreakdown' => FeeItem::breakdown($fees),
         ]);
     }
 

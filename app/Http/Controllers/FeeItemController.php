@@ -25,6 +25,7 @@ class FeeItemController extends Controller
     {
         return Validator::make($request->all(), [
             'program_name' => ['required', 'string'],
+            'item' => ['nullable', 'string', 'max:255'],
             'amount' => ['required', 'numeric', 'min:0'],
             'frequency' => ['required', 'string', 'in:Termly,Annually,One-time'],
             'note' => ['nullable', 'string'],
@@ -42,6 +43,7 @@ class FeeItemController extends Controller
 
         FeeItem::create([
             'program_name' => $request->program_name,
+            'item' => $request->item,
             'amount' => $request->amount,
             'frequency' => $request->frequency,
             'note' => $request->note,
