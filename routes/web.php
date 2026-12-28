@@ -42,7 +42,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserPasswordController;
 use Illuminate\Support\Facades\Route;
 
-// Public marketing site — no auth required.
+// Public marketing site, no auth required.
 Route::get('/', [PublicSiteController::class, 'home'])->name('public.home');
 Route::get('/about', [PublicSiteController::class, 'about'])->name('public.about');
 Route::get('/academics', [PublicSiteController::class, 'academics'])->name('public.academics');

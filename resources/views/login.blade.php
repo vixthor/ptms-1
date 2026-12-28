@@ -18,7 +18,7 @@
                 </div>
                 <div>
                     <h1>Welcome back to PTMS</h1>
-                    <p>Prime Torch Bearers Montessori School &mdash; manage attendance, exams, grading and academic records for the whole school in one paperless dashboard.</p>
+                    <p>Prime Torch Bearers Montessori School. Manage attendance, exams, grading and academic records for the whole school in one paperless dashboard.</p>
                 </div>
                 <div class="avatars">
                     <div class="stack">

@@ -29,7 +29,7 @@ class StudentAccountCreated extends Notification
         $studentName = trim($notifiable->first_name.' '.$notifiable->last_name);
 
         return (new MailMessage)
-            ->subject('Portal login for '.$studentName.' – '.config('app.name'))
+            ->subject('Portal login for '.$studentName.' | '.config('app.name'))
             ->greeting('Hello,')
             ->line('A school portal account has been created for '.$studentName.'. Parents and guardians can use it to follow attendance, results, payments and school notices.')
             ->line('**Email:** '.$notifiable->email)

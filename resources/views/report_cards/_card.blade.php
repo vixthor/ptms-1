@@ -5,11 +5,11 @@
             return asset($path);
         }
 
-        // dompdf needs a proper file:// URI here — a raw Windows path like
+        // dompdf needs a proper file:// URI here, a raw Windows path like
         // "C:\...\logo.png" gets misread by parse_url() as scheme "C",
         // which dompdf rejects as an unsupported protocol and silently
         // swaps in its broken-image placeholder instead. Exactly two
-        // slashes after "file:" — a third turns "C:/..." into "/C:/...",
+        // slashes after "file:", a third turns "C:/..." into "/C:/...",
         // which realpath() can't resolve on Windows.
         return 'file://'.str_replace('\\', '/', public_path($path));
     };
@@ -38,42 +38,42 @@
         </td>
         <td class="rc-cell">
             <div><span class="rc-label">Name:</span> <span class="rc-value">{{ strtoupper($student->last_name) }}, {{ $student->first_name }}</span></div>
-            <div><span class="rc-label">Class:</span> <span class="rc-value">{{ $schoolClass->class_name ?? '—' }}</span></div>
-            <div><span class="rc-label">Term:</span> <span class="rc-value">{{ $selectedSemester->semester_name ?? '—' }}</span>
-                &nbsp; <span class="rc-label">Session:</span> <span class="rc-value">{{ optional(\App\Models\SchoolSession::find($promotion->session_id ?? null))->session_name ?? '—' }}</span></div>
+            <div><span class="rc-label">Class:</span> <span class="rc-value">{{ $schoolClass->class_name ?? 'N/A' }}</span></div>
+            <div><span class="rc-label">Term:</span> <span class="rc-value">{{ $selectedSemester->semester_name ?? 'N/A' }}</span>
+                &nbsp; <span class="rc-label">Session:</span> <span class="rc-value">{{ optional(\App\Models\SchoolSession::find($promotion->session_id ?? null))->session_name ?? 'N/A' }}</span></div>
             <div>
                 <span class="rc-label">Total Score:</span>
-                <span class="rc-value">{{ $totalScore !== null ? number_format($totalScore, 2) : '—' }} / {{ $totalPossible ?? '—' }}</span>
+                <span class="rc-value">{{ $totalScore !== null ? number_format($totalScore, 2) : 'N/A' }} / {{ $totalPossible ?? 'N/A' }}</span>
                 &nbsp; <span class="rc-label">Ave:</span>
-                <span class="rc-value">{{ $overallAverage !== null ? $overallAverage.'%' : '—' }}</span>
+                <span class="rc-value">{{ $overallAverage !== null ? $overallAverage.'%' : 'N/A' }}</span>
                 &nbsp; <span class="rc-label">Overall Grade:</span>
-                <span class="rc-value">{{ $overallGrade ?? '—' }}{{ $overallRemark ? ', '.$overallRemark : '' }}</span>
+                <span class="rc-value">{{ $overallGrade ?? 'N/A' }}{{ $overallRemark ? ', '.$overallRemark : '' }}</span>
             </div>
         </td>
     </tr>
     <tr>
         <td></td>
         <td class="rc-cell">
-            <span class="rc-label">Highest:</span> <span class="rc-value">{{ $highestAverage ?? '—' }}</span>
-            &nbsp; <span class="rc-label">Lowest:</span> <span class="rc-value">{{ $lowestAverage ?? '—' }}</span>
-            &nbsp; <span class="rc-label">Class Ave Score:</span> <span class="rc-value">{{ $classAverageOverall !== null ? $classAverageOverall.'%' : '—' }}</span>
+            <span class="rc-label">Highest:</span> <span class="rc-value">{{ $highestAverage ?? 'N/A' }}</span>
+            &nbsp; <span class="rc-label">Lowest:</span> <span class="rc-value">{{ $lowestAverage ?? 'N/A' }}</span>
+            &nbsp; <span class="rc-label">Class Ave Score:</span> <span class="rc-value">{{ $classAverageOverall !== null ? $classAverageOverall.'%' : 'N/A' }}</span>
         </td>
     </tr>
     <tr>
         <td></td>
         <td class="rc-cell">
-            <span class="rc-label">House:</span> <span class="rc-value">{{ $reportCard->house ?? '—' }}</span>
-            &nbsp; <span class="rc-label">Weight:</span> <span class="rc-value">{{ $reportCard->weight ?? '—' }}</span>
-            &nbsp; <span class="rc-label">Height:</span> <span class="rc-value">{{ $reportCard->height ?? '—' }}</span>
+            <span class="rc-label">House:</span> <span class="rc-value">{{ $reportCard->house ?? 'N/A' }}</span>
+            &nbsp; <span class="rc-label">Weight:</span> <span class="rc-value">{{ $reportCard->weight ?? 'N/A' }}</span>
+            &nbsp; <span class="rc-label">Height:</span> <span class="rc-value">{{ $reportCard->height ?? 'N/A' }}</span>
         </td>
     </tr>
     <tr>
         <td></td>
         <td class="rc-cell">
-            <span class="rc-label">Attendance:</span> <span class="rc-value">{{ $attendanceDays ?? '—' }}</span>
-            &nbsp; <span class="rc-label">Days School Opened:</span> <span class="rc-value">{{ $daysSchoolOpened ?? '—' }}</span>
+            <span class="rc-label">Attendance:</span> <span class="rc-value">{{ $attendanceDays ?? 'N/A' }}</span>
+            &nbsp; <span class="rc-label">Days School Opened:</span> <span class="rc-value">{{ $daysSchoolOpened ?? 'N/A' }}</span>
             &nbsp; <span class="rc-label">School Resumes:</span>
-            <span class="rc-value">{{ optional($reportCard->school_resumes_on)->format('l, F j, Y') ?? '—' }}</span>
+            <span class="rc-value">{{ optional($reportCard->school_resumes_on)->format('l, F j, Y') ?? 'N/A' }}</span>
         </td>
     </tr>
 </table>
@@ -99,15 +99,15 @@
                 @php $caByName = $mark->ca_breakdown->keyBy('exam_name'); @endphp
                 <tr class="{{ $loop->even ? 'rc-row-alt' : '' }}">
                     <td style="text-align:center;">{{ $mark->sn }}</td>
-                    <td>{{ optional($mark->course)->course_name ?? '—' }}</td>
+                    <td>{{ optional($mark->course)->course_name ?? '-' }}</td>
                     @foreach ($caExamNames as $examName)
-                        <td style="text-align:center;">{{ data_get($caByName->get($examName), 'marks', '—') ?? '—' }}</td>
+                        <td style="text-align:center;">{{ data_get($caByName->get($examName), 'marks', '-') ?? '-' }}</td>
                     @endforeach
                     <td style="text-align:center;">{{ number_format($mark->final_marks, 2) }}</td>
-                    <td style="text-align:center;">{{ $mark->class_average ?? '—' }}</td>
+                    <td style="text-align:center;">{{ $mark->class_average ?? '-' }}</td>
                     <td style="text-align:center;">{{ $mark->grade }}</td>
-                    <td style="text-align:center;">{{ $mark->position ?? '—' }}</td>
-                    <td style="text-align:center;">{{ $mark->remark ?? '—' }}</td>
+                    <td style="text-align:center;">{{ $mark->position ?? '-' }}</td>
+                    <td style="text-align:center;">{{ $mark->remark ?? '-' }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -168,7 +168,7 @@
         </td>
         <td class="rc-cell" style="vertical-align:top;">
             <div class="rc-label">Class Teacher's Comment:</div>
-            <div class="rc-comment">{{ $reportCard->class_teacher_comment ?? '—' }}</div>
+            <div class="rc-comment">{{ $reportCard->class_teacher_comment ?? 'N/A' }}</div>
         </td>
         <td class="rc-cell" style="width:90px;vertical-align:top;text-align:center;">
             @if (!empty($reportCard->class_teacher_signature))
@@ -180,7 +180,7 @@
         <td></td>
         <td class="rc-cell" style="vertical-align:top;">
             <div class="rc-label">Principal / HM's Comment:</div>
-            <div class="rc-comment">{{ $reportCard->headteacher_comment ?? '—' }}</div>
+            <div class="rc-comment">{{ $reportCard->headteacher_comment ?? 'N/A' }}</div>
         </td>
         <td class="rc-cell" style="text-align:center;vertical-align:top;">
             @if (!empty($reportCard->headteacher_signature))

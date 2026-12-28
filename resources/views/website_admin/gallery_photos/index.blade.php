@@ -48,7 +48,7 @@
                             <div class="card h-100">
                                 <img src="{{asset($photo->image)}}" class="card-img-top" alt="{{$photo->caption}}" style="height:140px;object-fit:cover;border-radius:var(--radius-lg) var(--radius-lg) 0 0;">
                                 <div class="card-body">
-                                    <p class="mb-1" style="font-size:.8125rem;">{{$photo->caption ?: '—'}}</p>
+                                    <p class="mb-1" style="font-size:.8125rem;">{{$photo->caption ?: 'N/A'}}</p>
                                     @if($photo->category)
                                         <span class="badge bg-light text-dark border mb-2">{{$photo->category}}</span>
                                     @endif

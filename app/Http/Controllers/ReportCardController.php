@@ -111,7 +111,7 @@ class ReportCardController extends Controller
 
             $finalMarks = $finalMarks->values()->map(function ($mark, $index) use ($findRule, $classmateIds, $semester_id, $current_school_session_id, $student) {
                 $rule = $findRule($mark->final_marks);
-                $mark->grade = $rule->grade ?? '—';
+                $mark->grade = $rule->grade ?? '-';
                 $mark->point = $rule->point ?? null;
                 $mark->remark = $rule->remark ?? null;
                 $mark->sn = $index + 1;
@@ -159,7 +159,7 @@ class ReportCardController extends Controller
             if ($finalMarks->count() > 0) {
                 $overallAverage = round($finalMarks->avg('final_marks'), 2);
                 $overallRule = $findRule($overallAverage);
-                $overallGrade = $overallRule->grade ?? '—';
+                $overallGrade = $overallRule->grade ?? '-';
                 $overallRemark = $overallRule->remark ?? null;
                 $totalScore = round($finalMarks->sum('final_marks'), 2);
                 $totalPossible = $finalMarks->count() * 100;

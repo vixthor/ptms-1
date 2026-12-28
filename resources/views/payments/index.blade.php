@@ -96,7 +96,7 @@
                                     @forelse ($payments as $payment)
                                     <tr>
                                         <td>{{ \Illuminate\Support\Carbon::parse($payment->payment_date)->format('d M Y') }}</td>
-                                        <td>{{ $payment->student->first_name ?? '—' }} {{ $payment->student->last_name ?? '' }}</td>
+                                        <td>{{ $payment->student->first_name ?? 'N/A' }} {{ $payment->student->last_name ?? '' }}</td>
                                         <td><span class="badge bg-light text-dark border">{{ $payment->category }}</span></td>
                                         <td>{{ $payment->paid_for }}</td>
                                         <td>{{ $payment->payment_method }} @if($payment->gateway === 'paystack')<i class="bi bi-credit-card-2-front ms-1" title="Paid via Paystack"></i>@endif</td>
@@ -110,7 +110,7 @@
                                             @endif
                                         </td>
                                         <td class="fw-semibold">{{ number_format($payment->amount, 2) }}</td>
-                                        <td>{{ $payment->recordedBy->first_name ?? '—' }} {{ $payment->recordedBy->last_name ?? '' }}</td>
+                                        <td>{{ $payment->recordedBy->first_name ?? 'N/A' }} {{ $payment->recordedBy->last_name ?? '' }}</td>
                                     </tr>
                                     @empty
                                     <tr>
