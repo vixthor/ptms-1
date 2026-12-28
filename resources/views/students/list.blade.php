@@ -77,6 +77,7 @@
                                     @endforeach
                                 </tbody>
                             </table>
+                            {{ $studentList->links('pagination::bootstrap-5') }}
                         </div>
                     </div>
                 </div>

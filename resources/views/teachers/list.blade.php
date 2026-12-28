@@ -56,6 +56,7 @@
                                     @endforeach
                                 </tbody>
                             </table>
+                            {{ $teachers->links('pagination::bootstrap-5') }}
                         @else
                             <div class="card">Teacher list is empty</div>
                         @endif

@@ -191,24 +191,23 @@ class UserRepository implements UserInterface
         }
     }
 
-    public function getAllStudents($session_id, $class_id, $section_id)
+    public function getAllStudents($session_id, $class_id, $section_id, $per_page = null)
     {
-        if ($class_id == 0 || $section_id == 0) {
-            $schoolClass = SchoolClass::where('session_id', $session_id)
-                ->first();
-            $section = Section::where('session_id', $session_id)
-                ->first();
-            if ($schoolClass == null || $section == null) {
-                throw new \Exception('There is no class');
-            } else {
-                $class_id = $schoolClass->id;
-                $section_id = $section->id;
-            }
+        if (! $class_id) {
+            $class_id = SchoolClass::where('session_id', $session_id)->value('id')
+                ?? throw new \Exception('There is no class');
+            $section_id = 0;
         }
+
+        // The section has to belong to the chosen class, or the list comes up empty or shows another class.
+        if (! $section_id) {
+            $section_id = Section::where('class_id', $class_id)->orderBy('id')->value('id') ?? 0;
+        }
+
         try {
             $promotionRepository = new PromotionRepository;
 
-            return $promotionRepository->getAll($session_id, $class_id, $section_id);
+            return $promotionRepository->getAll($session_id, $class_id, $section_id, $per_page);
         } catch (\Exception $e) {
             throw new \Exception('Failed to get all Students. '.$e->getMessage());
         }
@@ -246,10 +245,14 @@ class UserRepository implements UserInterface
         }
     }
 
-    public function getAllTeachers()
+    public function getAllTeachers($per_page = null)
     {
         try {
-            return User::where('role', 'teacher')->get();
+            $query = User::where('role', 'teacher');
+
+            return $per_page
+                ? $query->orderBy('first_name')->orderBy('last_name')->orderBy('id')->paginate($per_page)->withQueryString()
+                : $query->get();
         } catch (\Exception $e) {
             throw new \Exception('Failed to get all Teachers. '.$e->getMessage());
         }

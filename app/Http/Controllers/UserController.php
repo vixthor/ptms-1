@@ -19,6 +19,8 @@ use Illuminate\Support\Str;
 
 class UserController extends Controller
 {
+    private const LIST_PAGE_SIZE = 20;
+
     use SchoolSession;
 
     protected $userRepository;
@@ -85,7 +87,7 @@ class UserController extends Controller
         try {
 
             $school_classes = $this->schoolClassRepository->getAllBySession($current_school_session_id);
-            $studentList = $this->userRepository->getAllStudents($current_school_session_id, $class_id, $section_id);
+            $studentList = $this->userRepository->getAllStudents($current_school_session_id, $class_id, $section_id, self::LIST_PAGE_SIZE);
             $data = [
                 'studentList' => $studentList,
                 'school_classes' => $school_classes,
@@ -205,7 +207,7 @@ class UserController extends Controller
 
     public function getTeacherList()
     {
-        $teachers = $this->userRepository->getAllTeachers();
+        $teachers = $this->userRepository->getAllTeachers(self::LIST_PAGE_SIZE);
 
         $data = [
             'teachers' => $teachers,
