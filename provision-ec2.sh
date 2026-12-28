@@ -174,6 +174,8 @@ if [[ ! -f .env ]]; then
     set_env CACHE_STORE database
     set_env QUEUE_CONNECTION database
     set_env FILESYSTEM_DISK local
+    set_env SEED_TEST_ACCOUNTS false
+    set_env TEST_ACCOUNT_PASSWORD ''
 fi
 
 echo "==> Installing dependencies and building assets"
@@ -206,6 +208,9 @@ if [[ $FIRST_INSTALL -eq 1 ]]; then
 fi
 
 as_app php artisan optimize
+
+echo "==> Seeding test logins (only if SEED_TEST_ACCOUNTS=true and TEST_ACCOUNT_PASSWORD are set in .env)"
+as_app php artisan db:seed --class=TestAccountsSeeder --force
 
 echo "==> Configuring Nginx"
 cat > "$NGINX_SITE" <<NGINX

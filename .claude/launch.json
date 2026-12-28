@@ -4,8 +4,9 @@
     {
       "name": "ptms",
       "runtimeExecutable": "php",
-      "runtimeArgs": ["-S", "127.0.0.1:8124", "-t", "public", "vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"],
-      "port": 8124
+      "runtimeArgs": ["-S", "127.0.0.1:8126", "../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"],
+      "cwd": "public",
+      "port": 8126
     }
   ]
 }
