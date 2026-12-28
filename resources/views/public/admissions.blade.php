@@ -60,7 +60,7 @@
                     <tr>
                         <th scope="row">{{ $row['item'] }}</th>
                         @foreach ($feeBreakdown['classes'] as $class)
-                        <td class="amount">{{ isset($row['amounts'][$class]) ? '₦'.number_format($row['amounts'][$class]) : '—' }}</td>
+                        <td class="amount">{{ isset($row['amounts'][$class]) ? '₦'.number_format($row['amounts'][$class]) : 'N/A' }}</td>
                         @endforeach
                     </tr>
                     @endforeach

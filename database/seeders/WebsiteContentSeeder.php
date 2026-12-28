@@ -34,7 +34,7 @@ class WebsiteContentSeeder extends Seeder
             'title' => 'About',
             'hero_title' => 'Our story, our mission, our people.',
             'hero_subtitle' => 'Getting to know the community behind the school.',
-            'body' => '<p>Founded with a simple mission: give every child a place to grow academically, socially, and emotionally. Our staff bring years of early-years and primary teaching experience, and our classrooms are built to be explored, not just sat in.</p><p>We keep class sizes small and our door open — parents are part of this community, not just visitors to it.</p>',
+            'body' => '<p>Founded with a simple mission: give every child a place to grow academically, socially, and emotionally. Our staff bring years of early-years and primary teaching experience, and our classrooms are built to be explored, not just sat in.</p><p>We keep class sizes small and our door open. Parents are part of this community, not just visitors to it.</p>',
             'meta_description' => 'Our story, mission, and the people behind the school.',
             'published' => true,
         ]);
@@ -42,7 +42,7 @@ class WebsiteContentSeeder extends Seeder
         Page::updateOrCreate(['slug' => 'contact'], [
             'title' => 'Contact',
             'hero_title' => "We'd love to hear from you.",
-            'hero_subtitle' => 'Questions about admissions, a tour, or anything else — reach out any time.',
+            'hero_subtitle' => 'Questions about admissions, a tour, or anything else? Reach out any time.',
             'body' => '<p>Our office is open Monday to Friday. Book a visit and we\'ll walk you through the classrooms, meet the teachers, and answer any questions you have.</p>',
             'meta_description' => 'Get in touch with our school.',
             'published' => true,
